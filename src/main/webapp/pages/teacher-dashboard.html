@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard | CampusConnect Pro</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="dashboard-body" data-page="teacher">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" aria-label="Portal Navigation">
+            <div class="sidebar-brand">
+                <h2>CampusConnect</h2>
+                <span data-portal>Portal</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="student-dashboard.html" data-nav="dashboard" class="active" aria-current="page">Dashboard</a>
+                <a href="courses.html" data-nav="courses">Courses &amp; Assignments</a>
+                <a href="events.html" data-nav="events">Events &amp; Announcements</a>
+                <a href="../index.html">Landing Page</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="logout-link">Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div>
+                    <h1>Teacher Dashboard</h1>
+                    <p><span data-welcome>Welcome back, Faculty Member</span></p>
+                </div>
+                <div class="topbar-actions">
+                    <span id="liveStatus" class="live-status offline" role="status">Offline</span>
+                    <span class="badge">Faculty View</span>
+                </div>
+            </header>
+
+            <main id="main-content" class="dashboard-content">
+                <section class="stats-grid" aria-label="Overview Metrics">
+                    <div class="stat-card">
+                        <h3>Assigned Courses</h3>
+                        <p class="stat-number" id="teacherCourseCount">0</p>
+                        <span>Active sections</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Active Assignments</h3>
+                        <p class="stat-number" id="teacherAssignmentCount">0</p>
+                        <span>Open for submission</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Submissions to Review</h3>
+                        <p class="stat-number" id="teacherReviewCount">0</p>
+                        <span>Recent student work</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Published Notices</h3>
+                        <p class="stat-number" id="teacherNoticeCount">0</p>
+                        <span>Visible to students</span>
+                    </div>
+                </section>
+
+                <div class="dashboard-columns">
+                    <section class="panel" aria-labelledby="createAssignmentHeading">
+                        <div class="panel-header">
+                            <h2 id="createAssignmentHeading">Create Assignment</h2>
+                        </div>
+
+                        <form id="createAssignmentForm" class="portal-form">
+                            <label for="teacherCourse">Course</label>
+                            <select id="teacherCourse" required>
+                                <option value="">Select course</option>
+                            </select>
+
+                            <label for="assignmentTitle">Assignment Title</label>
+                            <input
+                                type="text"
+                                id="assignmentTitle"
+                                maxlength="150"
+                                placeholder="e.g., Servlet Session &amp; JDBC Lab"
+                                required
+                            >
+
+                            <label for="assignmentDescription">Description (Optional)</label>
+                            <textarea id="assignmentDescription" rows="3" maxlength="2000"></textarea>
+
+                            <label for="assignmentDeadline">Deadline</label>
+                            <input type="date" id="assignmentDeadline" required>
+
+                            <button type="submit" class="login-submit">Publish Assignment</button>
+                            <p id="teacherAssignmentMsg" class="form-message" role="status" aria-live="polite"></p>
+                        </form>
+                    </section>
+
+                    <section class="panel" aria-labelledby="publishedAssignmentsHeading">
+                        <div class="panel-header">
+                            <h2 id="publishedAssignmentsHeading">Published Assignments</h2>
+                        </div>
+                        <ul class="data-list" id="teacherAssignmentsList"></ul>
+                    </section>
+                </div>
+
+                <section class="panel" aria-labelledby="submissionsHeading">
+                    <div class="panel-header">
+                        <h2 id="submissionsHeading">Student Submissions</h2>
+                    </div>
+                    <ul class="data-list" id="teacherSubmissionsList" aria-live="polite"></ul>
+                    <p id="submissionsMsg" class="form-message" role="status" aria-live="polite"></p>
+                </section>
+
+                <section class="panel" aria-labelledby="publishNoticeHeading">
+                    <div class="panel-header">
+                        <h2 id="publishNoticeHeading">Publish Course Announcement</h2>
+                    </div>
+
+                    <form id="announcementForm" class="portal-form">
+                        <label for="announcementText">Announcement Message</label>
+                        <input
+                            type="text"
+                            id="announcementText"
+                            maxlength="500"
+                            placeholder="Write an important update for your students..."
+                            required
+                        >
+                        <button type="submit" class="small-btn">Post Announcement</button>
+                        <p id="announcementMsg" class="form-message" role="status" aria-live="polite"></p>
+                    </form>
+
+                    <ul class="data-list mt-16" id="teacherAnnouncementsList"></ul>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="../js/store.js"></script>
+    <script src="../js/script.js"></script>
+</body>
+</html>

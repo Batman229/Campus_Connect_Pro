@@ -1,0 +1,37 @@
+# One command start:  docker compose up --build
+# Then open http://localhost:8080
+services:
+  db:
+    image: mysql:8.4
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: campus123
+    volumes:
+      - dbdata:/var/lib/mysql
+      # Scripts in this folder run once, in alphabetical order, when the database is first created.
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -pcampus123 --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: "jdbc:mysql://db:3306/campusconnect_pro?useSSL=false&allowPublicKeyRetrieval=true"
+      DB_USER: root
+      DB_PASSWORD: campus123
+      UPLOAD_DIR: /data/uploads
+    volumes:
+      - uploads:/data/uploads
+    ports:
+      - "8080:8080"
+
+volumes:
+  dbdata:
+  uploads:

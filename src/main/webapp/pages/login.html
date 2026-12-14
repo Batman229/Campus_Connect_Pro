@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | CampusConnect Pro</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="login-page" data-page="login">
+    <a class="skip-link" href="#loginForm">Skip to login form</a>
+
+    <div class="login-container">
+
+        <div class="login-header">
+            <h1>CampusConnect</h1>
+            <p>Welcome Back!</p>
+            <span>Login to access your university portal.</span>
+        </div>
+
+        <form id="loginForm" novalidate>
+
+            <label for="role">Login As</label>
+            <select id="role" required>
+                <option value="">Select your role</option>
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+                <option value="admin">Admin</option>
+            </select>
+
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit" class="login-submit">
+                Login
+            </button>
+
+            <p id="loginMessage" class="form-message" role="status" aria-live="polite"></p>
+
+        </form>
+
+        <div class="login-footer">
+            <p>Don't have an account?
+                <a href="register.html">Register Here</a>
+            </p>
+
+            <a href="../index.html">Back to Home</a>
+        </div>
+
+    </div>
+
+    <script src="../js/store.js"></script>
+    <script src="../js/script.js"></script>
+
+</body>
+</html>

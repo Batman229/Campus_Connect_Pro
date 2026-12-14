@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | CampusConnect Pro</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="dashboard-body" data-page="student">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" aria-label="Portal Navigation">
+            <div class="sidebar-brand">
+                <h2>CampusConnect</h2>
+                <span data-portal>Portal</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="student-dashboard.html" data-nav="dashboard" class="active" aria-current="page">Dashboard</a>
+                <a href="courses.html" data-nav="courses">Courses &amp; Assignments</a>
+                <a href="events.html" data-nav="events">Events &amp; Announcements</a>
+                <a href="../index.html">Landing Page</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="logout-link">Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div>
+                    <h1>Student Dashboard</h1>
+                    <p><span data-welcome>Welcome back, Student</span></p>
+                </div>
+                <div class="topbar-actions">
+                    <span id="liveStatus" class="live-status offline" role="status">Offline</span>
+                    <span class="badge">Semester Active</span>
+                </div>
+            </header>
+
+            <main id="main-content" class="dashboard-content">
+                <section class="stats-grid" aria-label="Overview Metrics">
+                    <div class="stat-card">
+                        <h3>Enrolled Courses</h3>
+                        <p class="stat-number" id="courseCount">0</p>
+                        <span>Active this term</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Pending Assignments</h3>
+                        <p class="stat-number" id="pendingCount">0</p>
+                        <span>Due soon</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Upcoming Events</h3>
+                        <p class="stat-number" id="eventCount">0</p>
+                        <span>Campus calendar</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Notifications</h3>
+                        <p class="stat-number" id="notifCount">0</p>
+                        <span>Recent updates</span>
+                    </div>
+                </section>
+
+                <div class="dashboard-columns">
+                    <section class="panel" aria-labelledby="coursesHeading">
+                        <div class="panel-header">
+                            <h2 id="coursesHeading">Enrolled Courses</h2>
+                            <a href="courses.html" class="panel-link">View All</a>
+                        </div>
+                        <ul class="data-list" id="enrolledCoursesList"></ul>
+                    </section>
+
+                    <section class="panel" aria-labelledby="assignmentsHeading">
+                        <div class="panel-header">
+                            <h2 id="assignmentsHeading">Pending Assignments</h2>
+                            <a href="courses.html" class="panel-link">Submit Work</a>
+                        </div>
+                        <ul class="data-list" id="pendingAssignmentsList"></ul>
+                    </section>
+                </div>
+
+                <section class="panel" aria-labelledby="announcementsHeading">
+                    <div class="panel-header">
+                        <h2 id="announcementsHeading">Announcements &amp; Notifications</h2>
+                    </div>
+                    <ul class="data-list" id="notificationsList" aria-live="polite"></ul>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="../js/store.js"></script>
+    <script src="../js/script.js"></script>
+</body>
+</html>

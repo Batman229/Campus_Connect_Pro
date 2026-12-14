@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | CampusConnect Pro</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="login-page" data-page="register">
+    <a class="skip-link" href="#registerForm">Skip to registration form</a>
+
+    <div class="login-container">
+
+        <div class="login-header">
+            <h1>CampusConnect</h1>
+            <p>Create Account</p>
+            <span>Join your university community.</span>
+        </div>
+
+        <form id="registerForm" novalidate>
+
+            <label for="name">Full Name</label>
+            <input
+                type="text"
+                id="name"
+                placeholder="Enter your full name"
+                required
+            >
+
+            <label for="regEmail">Email Address</label>
+            <input
+                type="email"
+                id="regEmail"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="regRole">Register As</label>
+            <select id="regRole" required>
+                <option value="">Select your role</option>
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+            </select>
+
+            <label for="regPassword">Password</label>
+            <input
+                type="password"
+                id="regPassword"
+                placeholder="Min 8 characters, letters and numbers" minlength="8" autocomplete="new-password"
+                required
+            >
+
+            <label for="confirmPassword">Confirm Password</label>
+            <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Confirm your password"
+                required
+            >
+
+            <button type="submit" class="login-submit">
+                Create Account
+            </button>
+
+            <p id="registerMessage" class="form-message" role="status" aria-live="polite"></p>
+
+        </form>
+
+        <div class="login-footer">
+            <p>Already have an account?
+                <a href="login.html">Login Here</a>
+            </p>
+
+            <a href="../index.html">Back to Home</a>
+        </div>
+
+    </div>
+
+    <script src="../js/store.js"></script>
+    <script src="../js/script.js"></script>
+
+</body>
+</html>

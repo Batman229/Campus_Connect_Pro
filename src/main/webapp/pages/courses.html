@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses &amp; Assignments | CampusConnect Pro</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="dashboard-body" data-page="courses">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" aria-label="Portal Navigation">
+            <div class="sidebar-brand">
+                <h2>CampusConnect</h2>
+                <span data-portal>Portal</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="student-dashboard.html" data-nav="dashboard">Dashboard</a>
+                <a href="courses.html" data-nav="courses" class="active" aria-current="page">Courses &amp; Assignments</a>
+                <a href="events.html" data-nav="events">Events &amp; Announcements</a>
+                <a href="../index.html">Landing Page</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="logout-link">Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div>
+                    <h1 id="pageTitle">Courses &amp; Assignments</h1>
+                    <p id="coursesSubtitle">View your courses, check deadlines, and submit assignments.</p>
+                </div>
+                <div class="topbar-actions">
+                    <span id="liveStatus" class="live-status offline" role="status">Offline</span>
+                    <span class="badge">Fall / Spring Term</span>
+                </div>
+            </header>
+
+            <main id="main-content" class="dashboard-content">
+                <section class="panel" aria-labelledby="myCoursesTitle">
+                    <div class="panel-header">
+                        <h2 id="myCoursesTitle">My Courses</h2>
+                    </div>
+                    <div class="course-grid" id="courseGrid"></div>
+                </section>
+
+                <section class="panel" id="availablePanel" aria-labelledby="availableTitle">
+                    <div class="panel-header">
+                        <h2 id="availableTitle">Available Courses</h2>
+                    </div>
+                    <ul class="data-list" id="availableList"></ul>
+                    <p id="enrollMessage" class="form-message" role="status" aria-live="polite"></p>
+                </section>
+
+                <div class="dashboard-columns">
+                    <section class="panel" aria-labelledby="assignmentsListTitle">
+                        <div class="panel-header">
+                            <h2 id="assignmentsListTitle">Assignments</h2>
+                        </div>
+                        <ul class="data-list" id="assignmentsList"></ul>
+                    </section>
+
+                    <section class="panel" id="submitPanel" aria-labelledby="submitAssignmentTitle">
+                        <div class="panel-header">
+                            <h2 id="submitAssignmentTitle">Submit Assignment</h2>
+                        </div>
+
+                        <form id="assignmentForm" class="portal-form">
+                            <label for="assignmentSelect">Select Assignment</label>
+                            <select id="assignmentSelect" name="assignmentId" required>
+                                <option value="">Choose an assignment</option>
+                            </select>
+
+                            <label for="submissionNotes">Submission Notes / Answer Link</label>
+                            <textarea
+                                id="submissionNotes"
+                                name="notes"
+                                rows="4"
+                                maxlength="2000"
+                                placeholder="Enter your summary, GitHub/drive link, or submission notes..."
+                                required
+                            ></textarea>
+
+                            <label for="submissionFile">Attach File (Optional, max 5 MB)</label>
+                            <input type="file" id="submissionFile" name="file">
+
+                            <button type="submit" class="login-submit">Submit Assignment</button>
+                            <p id="submissionMessage" class="form-message" role="status" aria-live="polite"></p>
+                        </form>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="../js/store.js"></script>
+    <script src="../js/script.js"></script>
+</body>
+</html>

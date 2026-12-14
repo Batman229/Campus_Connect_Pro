@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events &amp; Announcements | CampusConnect Pro</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="dashboard-body" data-page="events">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" aria-label="Portal Navigation">
+            <div class="sidebar-brand">
+                <h2>CampusConnect</h2>
+                <span data-portal>Portal</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="student-dashboard.html" data-nav="dashboard">Dashboard</a>
+                <a href="courses.html" data-nav="courses">Courses &amp; Assignments</a>
+                <a href="events.html" data-nav="events" class="active" aria-current="page">Events &amp; Announcements</a>
+                <a href="../index.html">Landing Page</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="logout-link">Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div>
+                    <h1>Events &amp; Announcements</h1>
+                    <p>Explore upcoming university events, register your seat, and read notices.</p>
+                </div>
+                <div class="topbar-actions">
+                    <span id="liveStatus" class="live-status offline" role="status">Offline</span>
+                    <span class="badge">Live Updates</span>
+                </div>
+            </header>
+
+            <main id="main-content" class="dashboard-content">
+                <section class="panel" aria-labelledby="announcementsSectionTitle">
+                    <div class="panel-header">
+                        <h2 id="announcementsSectionTitle">University Announcements</h2>
+                        <div class="filter-group" role="group" aria-label="Filter announcements">
+                            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+                            <button type="button" class="filter-btn" data-filter="academic" aria-pressed="false">Academic</button>
+                            <button type="button" class="filter-btn" data-filter="campus" aria-pressed="false">Campus</button>
+                        </div>
+                    </div>
+
+                    <ul class="data-list" id="eventsAnnouncementsList" aria-live="polite"></ul>
+                </section>
+
+                <section class="panel" aria-labelledby="upcomingEventsTitle">
+                    <div class="panel-header">
+                        <h2 id="upcomingEventsTitle">Upcoming Events &amp; Registration</h2>
+                        <p id="eventRegisterStatus" class="inline-status" role="status" aria-live="polite"></p>
+                    </div>
+
+                    <div class="event-grid" id="eventGrid"></div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="../js/store.js"></script>
+    <script src="../js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | CampusConnect Pro</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="dashboard-body" data-page="admin">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" aria-label="Portal Navigation">
+            <div class="sidebar-brand">
+                <h2>CampusConnect</h2>
+                <span data-portal>Portal</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="student-dashboard.html" data-nav="dashboard" class="active" aria-current="page">Dashboard</a>
+                <a href="courses.html" data-nav="courses">Courses &amp; Assignments</a>
+                <a href="events.html" data-nav="events">Events &amp; Announcements</a>
+                <a href="../index.html">Landing Page</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="logout-link">Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div>
+                    <h1>Admin Dashboard</h1>
+                    <p><span data-welcome>Welcome back, System Administrator</span></p>
+                </div>
+                <div class="topbar-actions">
+                    <span id="liveStatus" class="live-status offline" role="status">Offline</span>
+                    <span class="badge">Admin Control</span>
+                </div>
+            </header>
+
+            <main id="main-content" class="dashboard-content">
+                <section class="stats-grid" aria-label="Overview Metrics">
+                    <div class="stat-card">
+                        <h3>Total Users</h3>
+                        <p class="stat-number" id="adminUserCount">0</p>
+                        <span>Students &amp; faculty</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Active Courses</h3>
+                        <p class="stat-number" id="adminCourseCount">0</p>
+                        <span>Catalog entries</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Scheduled Events</h3>
+                        <p class="stat-number" id="adminEventCount">0</p>
+                        <span>Upcoming sessions</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>System Status</h3>
+                        <p class="stat-number" id="adminStatus">...</p>
+                        <span id="adminStatusNote">Frontend + Java API</span>
+                    </div>
+                </section>
+
+                <div class="dashboard-columns">
+                    <section class="panel" aria-labelledby="manageUsersHeading">
+                        <div class="panel-header">
+                            <h2 id="manageUsersHeading">Registered Users</h2>
+                        </div>
+                        <ul class="data-list" id="adminUsersList"></ul>
+                        <p id="adminUsersMsg" class="form-message" role="status" aria-live="polite"></p>
+                    </section>
+
+                    <section class="panel" aria-labelledby="addCourseHeading">
+                        <div class="panel-header">
+                            <h2 id="addCourseHeading">Add New Course</h2>
+                        </div>
+
+                        <form id="addCourseForm" class="portal-form">
+                            <label for="newCourseName">Course Name</label>
+                            <input type="text" id="newCourseName" maxlength="120" placeholder="e.g., Distributed Systems" required>
+
+                            <label for="newCourseDescription">Description (Optional)</label>
+                            <textarea id="newCourseDescription" rows="2" maxlength="1000"></textarea>
+
+                            <label for="newCourseInstructor">Assigned Instructor</label>
+                            <select id="newCourseInstructor" required>
+                                <option value="">Select instructor</option>
+                            </select>
+
+                            <button type="submit" class="login-submit">Add Course</button>
+                            <p id="adminCourseMsg" class="form-message" role="status" aria-live="polite"></p>
+                        </form>
+
+                        <ul class="data-list mt-16" id="adminCoursesList"></ul>
+                    </section>
+                </div>
+
+                <div class="dashboard-columns">
+                    <section class="panel" aria-labelledby="addEventHeading">
+                        <div class="panel-header">
+                            <h2 id="addEventHeading">Manage Events</h2>
+                        </div>
+
+                        <form id="addEventForm" class="portal-form">
+                            <label for="eventTitle">Event Title</label>
+                            <input type="text" id="eventTitle" maxlength="150" required>
+
+                            <label for="eventCategory">Category</label>
+                            <select id="eventCategory">
+                                <option value="campus">Campus</option>
+                                <option value="academic">Academic</option>
+                            </select>
+
+                            <label for="eventDate">Date and Time</label>
+                            <input type="datetime-local" id="eventDate" required>
+
+                            <label for="eventDescription">Description (Optional)</label>
+                            <textarea id="eventDescription" rows="2" maxlength="1000"></textarea>
+
+                            <button type="submit" class="login-submit">Create Event</button>
+                            <p id="adminEventMsg" class="form-message" role="status" aria-live="polite"></p>
+                        </form>
+
+                        <ul class="data-list mt-16" id="adminEventsList"></ul>
+                    </section>
+
+                    <section class="panel" aria-labelledby="adminNoticeHeading">
+                        <div class="panel-header">
+                            <h2 id="adminNoticeHeading">Publish Announcement</h2>
+                        </div>
+
+                        <form id="adminAnnouncementForm" class="portal-form">
+                            <label for="adminAnnouncementTitle">Title (Optional)</label>
+                            <input type="text" id="adminAnnouncementTitle" maxlength="150">
+
+                            <label for="adminAnnouncementCategory">Category</label>
+                            <select id="adminAnnouncementCategory">
+                                <option value="campus">Campus</option>
+                                <option value="academic">Academic</option>
+                            </select>
+
+                            <label for="adminAnnouncementText">Message</label>
+                            <textarea id="adminAnnouncementText" rows="3" maxlength="500" required></textarea>
+
+                            <button type="submit" class="login-submit">Post Announcement</button>
+                            <p id="adminAnnouncementMsg" class="form-message" role="status" aria-live="polite"></p>
+                        </form>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="../js/store.js"></script>
+    <script src="../js/script.js"></script>
+</body>
+</html>
